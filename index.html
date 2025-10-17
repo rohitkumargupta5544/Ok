@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Happy Dhanteras Wishes</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-align: center;
+    padding: 2em;
+    background: linear-gradient(135deg, #fff8e1 0%, #ffd54f 100%);
+    color: #6d4c41;
+  }
+  img {
+    width: 320px;
+    height: auto;
+    margin-bottom: 1.2em;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(255, 193, 7, 0.5);
+  }
+  input {
+    padding: 0.8em;
+    font-size: 1.3em;
+    width: 280px;
+    border-radius: 10px;
+    border: 2.5px solid #ffb300;
+    text-align: center;
+    margin-bottom: 1.5em;
+    box-shadow: 0 2px 10px rgba(255, 179, 0, 0.3);
+    transition: border-color 0.3s ease-in-out;
+  }
+  input:focus {
+    border-color: #ff6f00;
+    outline: none;
+    box-shadow: 0 0 10px #ff6f00;
+  }
+  button {
+    padding: 0.8em 2em;
+    font-size: 1.25em;
+    background-color: #ff6f00;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(255, 111, 0, 0.7);
+    transition: background-color 0.4s ease;
+  }
+  button:hover {
+    background-color: #e65100;
+  }
+  #wishMessage {
+    margin-top: 2em;
+    font-size: 1.9em;
+    font-weight: 700;
+    color: #bf360c;
+    min-height: 3.5em;
+    text-shadow: 1px 1px 3px #ffcc80;
+  }
+  .adContainer {
+    margin: 1.5em auto;
+    width: 468px;
+    height: 60px;
+    border: 3px solid;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #fff3e0;
+    box-shadow: 0 3px 12px rgba(255, 193, 7, 0.4);
+    position: relative;
+  }
+  #adContainerTop {
+    border-color: #f57c00;
+  }
+  #adContainerBottom {
+    border-color: #43a047;
+    background-color: #e8f5e9;
+    box-shadow: 0 3px 12px rgba(67, 160, 71, 0.3);
+  }
+  .skipAd {
+    position: absolute;
+    top: -24px;
+    right: 0;
+    font-size: 0.9em;
+    color: #888;
+    cursor: pointer;
+    user-select: none;
+    font-weight: 600;
+  }
+  .skipAd:hover {
+    color: #ff6f00;
+  }
+</style>
+</head>
+<body>
+
+<h1 style="font-weight: 900; color: #ff6f00; text-shadow: 1px 1px 4px #ffcc80;">Happy Dhanteras</h1>
+
+<!-- ऊपर का एड यूनिट -->
+<div id="adContainerTop" class="adContainer">
+  <div class="skipAd" onclick="skipAd('adContainerTop')">Skip Ad ×</div>
+  <script type="text/javascript">
+    atOptions = {
+      'key' : 'ab54cabd21ce686dcca936e5ea00daec',
+      'format' : 'iframe',
+      'height' : 60,
+      'width' : 468,
+      'params' : {}
+    };
+  </script>
+  <script type="text/javascript" src="//www.highperformanceformat.com/ab54cabd21ce686dcca936e5ea00daec/invoke.js"></script>
+</div>
+
+<!-- Animated GIF Image -->
+<img src="happy-dhanteras.gif" alt="Happy Dhanteras Animation" />
+
+<!-- नाम इनपुट -->
+<input 
+  type="text" 
+  id="userName" 
+  placeholder="अपना नाम लिखें" 
+  autocomplete="off"
+/>
+
+<!-- शुभकामना संदेश -->
+<div id="wishMessage"></div>
+
+<!-- WhatsApp शेयर बटन -->
+<button onclick="shareOnWhatsApp()">WhatsApp पर भेजें</button>
+
+<!-- नीचे का एड यूनिट -->
+<div id="adContainerBottom" class="adContainer">
+  <div class="skipAd" onclick="skipAd('adContainerBottom')">Skip Ad ×</div>
+  <script type="text/javascript">
+    atOptions = {
+      'key' : 'ab54cabd21ce686dcca936e5ea00daec',
+      'format' : 'iframe',
+      'height' : 60,
+      'width' : 468,
+      'params' : {}
+    };
+  </script>
+  <script type="text/javascript" src="//www.highperformanceformat.com/ab54cabd21ce686dcca936e5ea00daec/invoke.js"></script>
+</div>
+
+<script>
+  const userNameInput = document.getElementById('userName');
+  const wishMessageDiv = document.getElementById('wishMessage');
+  let currentWish = '';
+
+  function getNameFromUrl() {
+    const params = new URLSearchParams(window.location.search);
+    return params.get('name') || '';
+  }
+
+  function updateUrl(name) {
+    const baseUrl = window.location.protocol + "//" + window.location.host + window.location.pathname;
+    const newUrl = name ? `${baseUrl}?name=${encodeURIComponent(name)}` : baseUrl;
+    window.history.replaceState({path:newUrl}, '', newUrl);
+  }
+
+  function showWish(name) {
+    if (!name) {
+      wishMessageDiv.innerText = '';
+      currentWish = '';
+      updateUrl('');
+      return;
+    }
+    currentWish = `${name} की तरफ से हार्दिक शुभकामनाएँ। आपका धनतेरस मंगलमय हो! 🪔✨`;
+    wishMessageDiv.innerText = currentWish;
+    updateUrl(name);
+  }
+
+  function shareOnWhatsApp() {
+    if (!currentWish) {
+      alert('कृपया अपना नाम लिखें।');
+      return;
+    }
+    const shareText = `${currentWish}
+
+${window.location.href}`;
+    const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+    window.open(whatsappUrl, '_blank');
+  }
+
+  userNameInput.addEventListener('input', (e) => {
+    showWish(e.target.value.trim());
+  });
+
+  window.onload = () => {
+    const urlName = getNameFromUrl();
+    if (urlName) {
+      userNameInput.value = urlName;
+      showWish(urlName);
+    }
+  };
+
+  function skipAd(adId) {
+    const adDiv = document.getElementById(adId);
+    if (adDiv) {
+      adDiv.style.display = 'none';
+    }
+  }
+</script>
+
+</body>
+</html>
